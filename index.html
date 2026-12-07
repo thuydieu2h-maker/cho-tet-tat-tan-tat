@@ -12,10 +12,11 @@
 <style>
   :root{
     /* "xanh" = màu chủ đạo (ở web Tết là đỏ son), "vang" = vàng kim */
-    --nen:#FFF8EE; --nen2:#FBEAD2; --the:#FFFFFF;
-    --xanh:#A3161A; --xanh2:#C0262B; --vang:#C08A1E; --vang2:#F7D88B;
-    --chu:#2A1A14; --chu2:#6E5A4E; --vien:#F0DCC0; --do:#B45309;
-    --bo:14px; --bong:0 1px 2px rgba(120,30,20,.06),0 6px 20px rgba(120,30,20,.08);
+    /* Tông dịu: đỏ gạch trầm + vàng đồng + nền kem, không chói mắt */
+    --nen:#FAF6EF; --nen2:#F2E9DC; --the:#FFFFFF;
+    --xanh:#8E3A32; --xanh2:#A24A40; --vang:#A8834A; --vang2:#EAD9B6;
+    --chu:#2E2622; --chu2:#6F635A; --vien:#E9DFD0; --do:#8E3A32;
+    --bo:14px; --bong:0 1px 2px rgba(80,40,30,.05),0 6px 20px rgba(80,40,30,.07);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:130px}
@@ -34,7 +35,7 @@
   .count .nhac{color:var(--vang2)}
 
   /* Đầu trang */
-  header{position:sticky;top:0;z-index:30;background:rgba(255,248,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+  header{position:sticky;top:0;z-index:30;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
   .top{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:10px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
   .logo .mk{width:40px;height:40px;border-radius:12px;background:var(--xanh);display:grid;place-items:center;color:var(--vang2)}
@@ -70,7 +71,7 @@
   .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
   .stats div b{display:block;font-family:"Playfair Display",serif;font-size:28px;color:var(--xanh);line-height:1.1}
   .stats div span{font-size:13px;color:var(--chu2)}
-  .arch{position:relative;aspect-ratio:4/5;max-width:380px;justify-self:center;width:100%;border-radius:190px 190px 22px 22px;background:linear-gradient(160deg,#C0262B 0%,#A3161A 55%,#7A0E12 100%);overflow:hidden;box-shadow:0 20px 50px rgba(163,22,26,.28)}
+  .arch{position:relative;aspect-ratio:4/5;max-width:380px;justify-self:center;width:100%;border-radius:190px 190px 22px 22px;background:linear-gradient(160deg,#A24A40 0%,#8E3A32 55%,#6E2B25 100%);overflow:hidden;box-shadow:0 20px 50px rgba(110,43,37,.2)}
   .arch:before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(233,214,174,.45);border-radius:176px 176px 12px 12px}
   .arch .glow{position:absolute;left:50%;top:38%;width:260px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(233,214,174,.35),transparent 65%)}
   .arch svg.cr{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);color:var(--vang2)}
@@ -111,8 +112,9 @@
   .acts{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px}
   .acts .btn{height:38px;font-size:13.5px;padding:0 8px;white-space:nowrap;gap:5px}
   @media (max-width:1100px){.acts{grid-template-columns:1fr}.acts .btn-line{display:none}}
-  .acts .btn-main{background:#EE4D2D}
-  .acts .btn-main:hover{background:#D7401F}
+  .acts .btn-main{background:var(--xanh)}
+  .acts .btn-main:hover{background:var(--xanh2)}
+  .tag.hot{background:var(--vang)!important}
 
   /* Bộ lọc */
   .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -396,7 +398,7 @@
         ${p.moTa ? `<p style="margin:0;color:var(--chu2)">${esc(p.moTa)}</p>` : ""}
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
         <div><span class="count-txt">Giá tham khảo </span><b class="pill">Từ ${esc(p.gia)}</b></div>
-        ${p.link ? `<a class="btn btn-main" style="background:#EE4D2D" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">Mua ngay trên Shopee</a>` : `<span class="btn btn-line" aria-disabled="true">Chưa có link mua</span>`}
+        ${p.link ? `<a class="btn btn-main" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">Mua ngay trên Shopee</a>` : `<span class="btn btn-line" aria-disabled="true">Chưa có link mua</span>`}
         <p class="note">Giá, khuyến mãi và phí giao hàng chính xác hiển thị trên Shopee khi bạn đặt mua.</p></div></div>`;
     dlg.querySelector(".x").onclick = () => dlg.close();
     dlg.showModal();
