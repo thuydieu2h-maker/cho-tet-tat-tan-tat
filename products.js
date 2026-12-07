@@ -1,5 +1,5 @@
 /*
-  DỮ LIỆU WEBSITE CHỢ TẾT ĐỒNG QUÊ — Thủy chỉ cần sửa file này.
+  DỮ LIỆU WEBSITE CHỢ TẾT TẤT TẦN TẬT — Thủy chỉ cần sửa file này.
 
   1) CAU_HINH  : tên trang, khẩu hiệu, ngày đếm ngược...
   2) DANH_MUC  : các nhóm sản phẩm (ma = mã nhóm, icon = tên biểu tượng có sẵn:
@@ -22,7 +22,7 @@
 */
 
 const CAU_HINH = {
-  tenTrang: "Chợ Tết Đồng Quê",
+  tenTrang: "Chợ Tết Tất Tần Tật",
   khauHieu: "Đồ Tết bán chạy chọn lọc từ Shopee",
   tenNguoiChon: "Thủy",
   // Thanh đếm ngược trên cùng (Mùng 1 Tết Đinh Mùi 2027 = 06/02/2027). Đặt ngay = "" để ẩn.

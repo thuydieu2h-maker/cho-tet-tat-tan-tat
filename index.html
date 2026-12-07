@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chợ Tết Đồng Quê · Đồ Tết chọn lọc</title>
+<title>Chợ Tết Tất Tần Tật · Đồ Tết chọn lọc</title>
 <meta name="description" content="Tuyển chọn đồ trang trí Tết, giỏ quà, bánh kẹo, hạt, trà yến, đồ thờ cúng, lì xì, áo dài bán chạy, đánh giá 4–5 sao trên Shopee.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,11 +12,11 @@
 <style>
   :root{
     /* "xanh" = màu chủ đạo (ở web Tết là đỏ son), "vang" = vàng kim */
-    /* Tông dịu: đỏ gạch trầm + vàng đồng + nền kem, không chói mắt */
-    --nen:#FAF6EF; --nen2:#F2E9DC; --the:#FFFFFF;
-    --xanh:#8E3A32; --xanh2:#A24A40; --vang:#A8834A; --vang2:#EAD9B6;
-    --chu:#2E2622; --chu2:#6F635A; --vien:#E9DFD0; --do:#8E3A32;
-    --bo:14px; --bong:0 1px 2px rgba(80,40,30,.05),0 6px 20px rgba(80,40,30,.07);
+    /* Tông vui tươi, không rực: đỏ san hô + vàng hoa mai + xanh lá lộc + nền kem đào */
+    --nen:#FFF9F2; --nen2:#FFEEDD; --the:#FFFFFF;
+    --xanh:#D2483E; --xanh2:#E05A4F; --vang:#E0A33A; --vang2:#FFE6B0; --la:#4E9A6B;
+    --chu:#3A2A24; --chu2:#7A685E; --vien:#F3E2CF; --do:#D2483E;
+    --bo:14px; --bong:0 1px 2px rgba(160,70,40,.06),0 6px 20px rgba(160,70,40,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:130px}
@@ -35,7 +35,7 @@
   .count .nhac{color:var(--vang2)}
 
   /* Đầu trang */
-  header{position:sticky;top:0;z-index:30;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,249,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
   .top{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:10px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
   .logo .mk{width:40px;height:40px;border-radius:12px;background:var(--xanh);display:grid;place-items:center;color:var(--vang2)}
@@ -71,7 +71,7 @@
   .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
   .stats div b{display:block;font-family:"Playfair Display",serif;font-size:28px;color:var(--xanh);line-height:1.1}
   .stats div span{font-size:13px;color:var(--chu2)}
-  .arch{position:relative;aspect-ratio:4/5;max-width:380px;justify-self:center;width:100%;border-radius:190px 190px 22px 22px;background:linear-gradient(160deg,#A24A40 0%,#8E3A32 55%,#6E2B25 100%);overflow:hidden;box-shadow:0 20px 50px rgba(110,43,37,.2)}
+  .arch{position:relative;aspect-ratio:4/5;max-width:380px;justify-self:center;width:100%;border-radius:190px 190px 22px 22px;background:linear-gradient(165deg,#E8705F 0%,#D2483E 55%,#B53A32 100%);overflow:hidden;box-shadow:0 20px 50px rgba(210,72,62,.22)}
   .arch:before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(233,214,174,.45);border-radius:176px 176px 12px 12px}
   .arch .glow{position:absolute;left:50%;top:38%;width:260px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(233,214,174,.35),transparent 65%)}
   .arch svg.cr{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);color:var(--vang2)}
@@ -114,7 +114,7 @@
   @media (max-width:1100px){.acts{grid-template-columns:1fr}.acts .btn-line{display:none}}
   .acts .btn-main{background:var(--xanh)}
   .acts .btn-main:hover{background:var(--xanh2)}
-  .tag.hot{background:var(--vang)!important}
+  .tag.hot{background:var(--la)!important}
 
   /* Bộ lọc */
   .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -173,6 +173,7 @@
     .pv{grid-template-columns:1fr}
     .pv .thumb{max-height:320px;aspect-ratio:auto;height:300px}
   }
+  .eyebrow{color:#B5741C}.eyebrow:before{background:#E0A33A}.hero h1 em{color:#C9861F}.cat .ic{background:#FFF1DC;color:var(--xanh)}.count{background:linear-gradient(90deg,#D2483E,#DE6A4A)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
