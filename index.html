@@ -114,7 +114,7 @@
   @media (max-width:1100px){.acts{grid-template-columns:1fr}.acts .btn-line{display:none}}
   .acts .btn-main{background:var(--xanh)}
   .acts .btn-main:hover{background:var(--xanh2)}
-  .tag.hot{background:var(--la)!important}
+  .tag.hot{background:var(--la)!important}.tag.hot2{background:var(--xanh)!important}.giam{font-size:11.5px;font-weight:600;color:#fff;background:var(--vang);border-radius:6px;padding:1px 5px;vertical-align:2px}
 
   /* Bộ lọc */
   .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -239,6 +239,7 @@
       <div><h2 id="allTitle">Tất cả sản phẩm</h2><p class="count-txt" id="allCount"></p></div>
       <div class="bar">
         <select id="sort" aria-label="Sắp xếp">
+          <option value="win">WIN 2027 trước</option>
           <option value="ban">Bán chạy nhất</option>
           <option value="sao">Đánh giá cao nhất</option>
           <option value="re">Giá thấp đến cao</option>
@@ -343,10 +344,10 @@
     const d = tenDM[p.nhom];
     const anh = p.anh ? `<img src="${esc(p.anh)}" alt="${esc(p.ten)}" loading="lazy" referrerpolicy="no-referrer">` : `<div class="ph">${icon(d ? d.icon : "cross", 54)}</div>`;
     const link = p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored"` : `href="#" aria-disabled="true"`;
-    return `<article class="card"><div class="thumb">${anh}${p.banChay ? '<span class="tag hot">Bán chạy</span>' : ""}<span class="tag shp">Shopee</span></div>
+    return `<article class="card"><div class="thumb">${anh}${p.win ? '<span class="tag hot">WIN 2027</span>' : (p.hot ? '<span class="tag hot hot2">HOT</span>' : "")}<span class="tag shp">Shopee</span></div>
       <div class="body"><h3>${esc(p.ten)}</h3>${p.moTa ? `<p class="ds">${esc(p.moTa)}</p>` : ""}
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
-        <div class="prow"><span>Giá tham khảo</span><b class="pill">Từ ${esc(p.gia)}</b></div>
+        <div class="prow"><span>Giá tham khảo</span><b class="pill">${esc(p.gia)}${p.giam ? ` <small class="giam">-${p.giam}%</small>` : ""}</b></div>
         <div class="acts"><button class="btn btn-line" data-view="${p.i}">Xem trước</button>
           <a class="btn btn-main" ${link}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5L21 7H6"/></svg> Mua ngay</a></div>
       </div></article>`;
@@ -357,17 +358,17 @@
   $("#cats").innerHTML = dmCo.map(d => `<button class="cat" data-nhom="${d.ma}"><span class="ic">${icon(d.icon)}</span><span class="tx"><b>${esc(d.ten)}</b><span>${SP.filter(p => p.nhom === d.ma).length} sản phẩm</span></span></button>`).join("");
 
   // Bán chạy: món đánh dấu banChay, thiếu thì lấy theo lượt bán
-  let hot = SP.filter(p => p.banChay).sort((a, b) => b._ban - a._ban);
+  let hot = SP.filter(p => p.banChay).sort((a, b) => b._ban - a._ban).slice(0, 12);
   if (hot.length < 8) hot = hot.concat(SP.filter(p => !p.banChay).sort((a, b) => b._ban - a._ban)).slice(0, 8);
   $("#hotGrid").innerHTML = hot.slice(0, 12).map(card).join("");
 
   // Tất cả: lọc + sắp xếp + phân trang
   const TRANG = 24;
-  const st = { nhom: "", q: "", sort: "ban", n: TRANG };
+  const st = { nhom: "", q: "", sort: "win", n: TRANG };
   const veTatCa = () => {
     const q = bo(st.q.trim());
     let ds = SP.filter(p => (!st.nhom || p.nhom === st.nhom) && (!q || q.split(/\s+/).every(w => p._q.includes(w))));
-    const f = { ban: (a, b) => b._ban - a._ban, sao: (a, b) => b._sao - a._sao || b._ban - a._ban, re: (a, b) => a._gia - b._gia, dat: (a, b) => b._gia - a._gia }[st.sort];
+    const f = { win: (a, b) => (!!b.win - !!a.win) || (!!b.hot - !!a.hot) || b._ban - a._ban, ban: (a, b) => b._ban - a._ban, sao: (a, b) => b._sao - a._sao || b._ban - a._ban, re: (a, b) => a._gia - b._gia, dat: (a, b) => b._gia - a._gia }[st.sort];
     ds.sort(f);
     $("#allTitle").textContent = st.nhom ? tenDM[st.nhom].ten : (st.q ? "Kết quả tìm kiếm" : "Tất cả sản phẩm");
     $("#allCount").textContent = `${ds.length.toLocaleString("vi-VN")} sản phẩm${st.q ? ` cho “${st.q}”` : ""}`;
