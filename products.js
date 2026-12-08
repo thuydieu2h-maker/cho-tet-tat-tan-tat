@@ -28,6 +28,8 @@ const CAU_HINH = {
   // Thanh đếm ngược trên cùng (Mùng 1 Tết Đinh Mùi 2027 = 06/02/2027). Đặt ngay = "" để ẩn.
   demNguoc: { ten: "Tết Đinh Mùi 2027", ngay: "2027-02-06T00:00:00+07:00", loiNhac: "Đặt sớm để kịp giao trước Tết" },
   ngayCapNhat: "07/12/2026",
+  // Liên hệ Zalo: số điện thoại và nhóm Zalo. Để trống "" thì phần đó tự ẩn.
+  zalo: { so: "0909027172", tenNhom: "Ăn Lành", linkNhom: "https://zalo.me/g/wltncb1aaahcjwkvboar" },
 };
 
 const DANH_MUC = [

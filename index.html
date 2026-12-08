@@ -142,6 +142,17 @@
   footer{margin-top:30px;background:var(--xanh);color:#D5DAE8;padding:34px 0;font-size:13.5px}
   footer strong{color:#fff;font-family:"Playfair Display",serif;font-size:18px}
   footer p{margin:6px 0 0;max-width:720px}
+  /* Zalo */
+  .zl{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#FFF1DC,#FFE6D6);border:1px solid var(--vien);border-radius:20px;padding:26px 28px}
+  .zl h2{font-size:clamp(22px,3vw,28px)}
+  .zl p{margin:6px 0 0;color:var(--chu2);max-width:560px}
+  .zl-bt{display:flex;gap:10px;flex-wrap:wrap}
+  .zl-1{background:#0068FF;color:#fff}.zl-1:hover{background:#0057D6}
+  .zl-2{background:#fff;color:#0068FF;border-color:#BBD4FF}.zl-2:hover{border-color:#0068FF}
+  #ftZalo a{color:#fff;font-weight:600}
+  .zfab{position:fixed;left:16px;bottom:16px;z-index:21;display:flex;align-items:center;gap:8px;background:#0068FF;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px 8px 8px;box-shadow:0 6px 20px rgba(0,104,255,.35);font-size:13.5px;font-weight:600}
+  .zfab b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0068FF;font-size:11px;font-weight:800}
+  @media (max-width:760px){.zl{padding:20px}.zl-bt,.zl-bt .btn{width:100%}.zfab span{display:none}.zfab{padding:6px}}
   .totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--xanh);color:#fff;box-shadow:var(--bong);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
   .totop.on{opacity:1;pointer-events:auto}
 
@@ -259,16 +270,31 @@
       <div><b>Dễ tìm theo nhu cầu</b><p>Chia theo nhóm: trang trí, giỏ quà, bánh kẹo, hạt, trà yến, đồ thờ cúng, lì xì, áo dài.</p></div>
     </div>
   </section>
+
+  <section class="blk" id="lien-he" hidden>
+    <div class="zl">
+      <div class="zl-tx">
+        <h2>Cần tư vấn chọn quà Tết?</h2>
+        <p>Nhắn Zalo cho <span class="zl-ten"></span> hoặc vào nhóm Zalo <b class="zl-nhom-ten"></b> để nhận món ngon, deal hời mỗi ngày.</p>
+      </div>
+      <div class="zl-bt">
+        <a class="btn zl-1" id="zlSo" target="_blank" rel="noopener"></a>
+        <a class="btn zl-2" id="zlNhom" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <strong id="ftTen"></strong>
     <p id="ftKh"></p>
+    <p id="ftZalo" hidden></p>
     <p>Trang tham gia chương trình Tiếp thị liên kết Shopee: khi bạn mua qua liên kết trên trang, người giới thiệu có thể nhận hoa hồng, giá bạn trả không đổi. Tên, hình ảnh sản phẩm thuộc về shop bán. Giá và tình trạng hàng theo Shopee tại thời điểm bạn mua.</p>
   </div>
 </footer>
 
+<a class="zfab" id="zFab" target="_blank" rel="noopener" hidden aria-label="Nhắn Zalo"><b>Zalo</b><span></span></a>
 <button class="totop" id="toTop" aria-label="Lên đầu trang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
 
 <dialog id="pv"></dialog>
@@ -320,6 +346,21 @@
   $("#tenTrang").textContent = $("#ftTen").textContent = CH.tenTrang;
   $("#khauHieu").textContent = CH.khauHieu;
   $("#ftKh").textContent = `${CH.tenNguoiChon} tuyển chọn ${CH.khauHieu.toLowerCase()}.`;
+
+  // Zalo
+  const ZL = CH.zalo || {};
+  if (ZL.so || ZL.linkNhom) {
+    const soLink = ZL.so ? "https://zalo.me/" + ZL.so.replace(/\D/g, "") : "";
+    const soDep = String(ZL.so || "").replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3");
+    $("#lien-he").hidden = false;
+    document.querySelector(".zl-ten").textContent = CH.tenNguoiChon;
+    document.querySelector(".zl-nhom-ten").textContent = ZL.tenNhom || "";
+    if (soLink) { $("#zlSo").href = soLink; $("#zlSo").textContent = "Nhắn Zalo " + soDep; } else $("#zlSo").remove();
+    if (ZL.linkNhom) { $("#zlNhom").href = ZL.linkNhom; $("#zlNhom").textContent = "Vào nhóm Zalo " + (ZL.tenNhom || ""); } else $("#zlNhom").remove();
+    const ft = $("#ftZalo"); ft.hidden = false;
+    ft.innerHTML = [soLink ? `Zalo: <a href="${esc(soLink)}" target="_blank" rel="noopener">${esc(soDep)}</a>` : "", ZL.linkNhom ? `Nhóm Zalo: <a href="${esc(ZL.linkNhom)}" target="_blank" rel="noopener">${esc(ZL.tenNhom || "Tham gia")}</a>` : ""].filter(Boolean).join(" · ");
+    const fab = $("#zFab"); fab.hidden = false; fab.href = soLink || ZL.linkNhom; fab.querySelector("span").textContent = soLink ? soDep : (ZL.tenNhom || "Nhóm Zalo");
+  }
   $("#heroTxt").textContent = `${CH.tenNguoiChon} chọn sẵn những món Tết bán chạy và được đánh giá tốt: trang trí, giỏ quà biếu, bánh kẹo, hạt, trà yến, đồ thờ cúng, lì xì, áo dài. Bấm “Mua ngay” là tới thẳng Shopee, có Shopee lo giao hàng và đổi trả.`;
   $("#stSP").textContent = SP.length.toLocaleString("vi-VN");
   const dmCo = DM.filter(d => SP.some(p => p.nhom === d.ma));
