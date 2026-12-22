@@ -120,6 +120,8 @@
   .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .bar select{height:38px;border:1px solid var(--vien);border-radius:10px;background:#fff;padding:0 10px;font:inherit;font-size:13.5px;color:var(--chu)}
   .count-txt{font-size:13.5px;color:var(--chu2)}
+  .dn{display:flex;align-items:center;gap:7px;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--nen2);color:var(--chu2);font-size:13px;line-height:1.45}
+  .dn svg{flex-shrink:0;color:var(--vang)}
   .more{display:flex;justify-content:center;margin-top:24px}
   .empty{text-align:center;padding:40px 16px;color:var(--chu2);background:#fff;border:1px dashed var(--vien);border-radius:var(--bo)}
 
@@ -242,6 +244,7 @@
 
   <section class="blk" id="ban-chay">
     <div class="head"><div><h2>Bán chạy nhất</h2><p>Những món nhiều người mua nhất</p></div></div>
+    <p class="dn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Bấm “Mua ngay” để mở sản phẩm trên Shopee. Trên máy tính, Shopee có thể yêu cầu đăng nhập. Mở bằng điện thoại sẽ vào thẳng app Shopee.</p>
     <div class="grid" id="hotGrid"></div>
   </section>
 
@@ -258,6 +261,7 @@
         </select>
       </div>
     </div>
+    <p class="dn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Bấm “Mua ngay” để mở sản phẩm trên Shopee. Trên máy tính, Shopee có thể yêu cầu đăng nhập. Mở bằng điện thoại sẽ vào thẳng app Shopee.</p>
     <div class="grid" id="allGrid"></div>
     <div class="more"><button class="btn btn-line" id="moreBtn" hidden>Xem thêm</button></div>
   </section>
@@ -266,7 +270,7 @@
     <div class="head"><div><h2>Mua ở đây có gì khác?</h2></div></div>
     <div class="why">
       <div><b>Chọn kỹ từng món</b><p>Chỉ giữ sản phẩm đánh giá 4–5 sao, nhiều lượt bán, hình ảnh rõ ràng.</p></div>
-      <div><b>Mua thẳng trên Shopee</b><p>Bấm “Mua ngay” là tới trang sản phẩm. Thanh toán, giao hàng và đổi trả theo chính sách Shopee.</p></div>
+      <div><b>Mua thẳng trên Shopee</b><p>Bấm “Mua ngay” là tới trang sản phẩm. Thanh toán, giao hàng và đổi trả theo chính sách Shopee. Trên máy tính, Shopee có thể yêu cầu đăng nhập. Mở bằng điện thoại sẽ vào thẳng app Shopee.</p></div>
       <div><b>Dễ tìm theo nhu cầu</b><p>Chia theo nhóm: trang trí, giỏ quà, bánh kẹo, hạt, trà yến, đồ thờ cúng, lì xì, áo dài.</p></div>
     </div>
   </section>
@@ -442,7 +446,7 @@
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
         <div><span class="count-txt">Giá tham khảo </span><b class="pill">Từ ${esc(p.gia)}</b></div>
         ${p.link ? `<a class="btn btn-main" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">Mua ngay trên Shopee</a>` : `<span class="btn btn-line" aria-disabled="true">Chưa có link mua</span>`}
-        <p class="note">Giá, khuyến mãi và phí giao hàng chính xác hiển thị trên Shopee khi bạn đặt mua.</p></div></div>`;
+        <p class="note">Giá, khuyến mãi và phí giao hàng chính xác hiển thị trên Shopee khi bạn đặt mua. Trên máy tính, Shopee có thể yêu cầu đăng nhập. Mở bằng điện thoại sẽ vào thẳng app Shopee.</p></div></div>`;
     dlg.querySelector(".x").onclick = () => dlg.close();
     dlg.showModal();
   };
