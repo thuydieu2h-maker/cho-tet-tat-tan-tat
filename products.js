@@ -29,7 +29,7 @@ const CAU_HINH = {
   demNguoc: { ten: "Tết Đinh Mùi 2027", ngay: "2027-02-06T00:00:00+07:00", loiNhac: "Đặt sớm để kịp giao trước Tết" },
   ngayCapNhat: "07/12/2026",
   // Liên hệ Zalo: số điện thoại và nhóm Zalo. Để trống "" thì phần đó tự ẩn.
-  zalo: { so: "0909027172", tenNhom: "Ăn Lành", linkNhom: "https://zalo.me/g/wltncb1aaahcjwkvboar" },
+  zalo: { so: "0902027172", tenNhom: "Ăn Lành", linkNhom: "https://zalo.me/g/wltncb1aaahcjwkvboar" },
 };
 
 const DANH_MUC = [
