@@ -187,6 +187,47 @@
     .pv .thumb{max-height:320px;aspect-ratio:auto;height:300px}
   }
   .eyebrow{color:#B5741C}.eyebrow:before{background:#E0A33A}.hero h1 em{color:#C9861F}.cat .ic{background:#FFF1DC;color:var(--xanh)}.count{background:linear-gradient(90deg,#D2483E,#DE6A4A)}
+  /* Lưu món */
+  [hidden]{display:none!important}
+  .luu-bt{position:relative;flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border:1px solid var(--vien);border-radius:999px;background:#fff;color:var(--xanh);font-weight:600;font-size:14px;transition:border-color .15s}
+  .luu-bt:hover{border-color:var(--xanh)}
+  .luu-bt .so{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--xanh);color:#fff;font-size:12px;line-height:20px;text-align:center}
+  .tim{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--chu2);display:grid;place-items:center;box-shadow:0 2px 8px rgba(80,30,20,.15);transition:transform .12s,color .15s;z-index:1}
+  .tim:hover{color:var(--xanh)}
+  .tim:active{transform:scale(.88)}
+  .tim.on{color:var(--xanh)}
+  .tim.on svg{fill:currentColor}
+  .ls{padding:20px 22px 18px;display:flex;flex-direction:column;gap:14px;max-height:min(82vh,720px)}
+  .ls-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ls-h h3{margin:0;font-family:"Playfair Display",serif;color:var(--xanh);font-size:22px}
+  .ls-h small{font-family:"Be Vietnam Pro",sans-serif;font-size:14px;color:var(--chu2);font-weight:500}
+  .xbt{width:36px;height:36px;border-radius:50%;border:1px solid var(--vien);background:#fff;font-size:20px;line-height:1;color:var(--chu);flex-shrink:0}
+  .ls-ds{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:10px}
+  .ls-i{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--vien);border-radius:12px;background:#fff}
+  .ls-i img,.ls-i .ph{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--nen2);display:grid;place-items:center;color:#C9B892}
+  .ls-i .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.4}
+  .ls-i .gia{display:block;margin-top:3px;color:var(--do);font-weight:700;font-size:14px}
+  .ls-a{display:flex;gap:6px;align-items:center}
+  .ls-a .btn{height:36px;font-size:13px;padding:0 14px}
+  .ls-a .bo{width:36px;height:36px;border-radius:50%;border:1px solid var(--vien);background:#fff;color:var(--chu2);font-size:18px;line-height:1}
+  .ls-a .bo:hover{border-color:var(--xanh);color:var(--xanh)}
+  .ls-f{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--chu2)}
+  .ls-f button{border:0;background:none;color:var(--xanh);font-weight:600;padding:4px 0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);display:flex;align-items:center;gap:12px;background:var(--chu);color:#fff;padding:9px 10px 9px 16px;border-radius:999px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{border:0;border-radius:999px;background:var(--vang2);color:var(--chu);font-weight:600;font-size:13px;padding:5px 12px}
+  @media (max-width:760px){
+    .luu-bt{order:2;margin-left:auto;height:40px;padding:0 10px;gap:5px}
+    .luu-bt .ch{display:none}
+    .logo{flex-shrink:1;min-width:0}
+    .search{order:3}
+    .tim{right:8px;bottom:8px;width:34px;height:34px}
+    .ls{padding:16px}
+    .ls-i{grid-template-columns:56px 1fr;gap:10px}
+    .ls-i img,.ls-i .ph{width:56px;height:56px}
+    .ls-a{grid-column:1/-1;justify-content:flex-end}
+    .toast{bottom:76px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -207,6 +248,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Tìm: hạt macca, lì xì, giỏ quà, áo dài..." aria-label="Tìm sản phẩm">
       </label>
+      <button class="luu-bt" id="luuBt" aria-label="Xem món đã lưu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="ch">Đã lưu</span><span class="so" id="luuSo" hidden>0</span></button>
     </div>
     <nav class="chips" id="chips" aria-label="Danh mục"></nav>
   </div>
@@ -314,6 +356,8 @@
 <button class="totop" id="toTop" aria-label="Lên đầu trang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
 
 <dialog id="pv"></dialog>
+<dialog id="luu" aria-label="Món đã lưu"></dialog>
+<div class="toast" id="toast" role="status"><span></span><button type="button" id="toastXem">Xem danh sách</button></div>
 
 <script src="products.js"></script>
 <script>
@@ -396,12 +440,51 @@
     $("#countBar").hidden = false; tick(); setInterval(tick, 30000);
   }
 
+  // Lưu món: danh sách lưu trên máy khách (localStorage), thay cho giỏ hàng
+  const KHOA = "choTet.daLuu";
+  const khoa = p => p.sp || "i" + p.i;
+  const theoKhoa = Object.fromEntries(SP.map(p => [khoa(p), p]));
+  let luu = [];
+  try { luu = JSON.parse(localStorage.getItem(KHOA) || "[]").filter(k => theoKhoa[k]); } catch (e) { luu = []; }
+  const ghiLuu = () => { try { localStorage.setItem(KHOA, JSON.stringify(luu)); } catch (e) {} };
+  const daLuu = p => luu.includes(khoa(p));
+  const TIM = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>`;
+  const timBt = p => `<button class="tim${daLuu(p) ? " on" : ""}" data-luu="${p.i}" aria-pressed="${daLuu(p)}" aria-label="Lưu món này">${TIM}</button>`;
+  const capNhatSo = () => { const s = $("#luuSo"); s.textContent = luu.length; s.hidden = !luu.length; };
+  const luuDlg = $("#luu"), toast = $("#toast");
+  let henToast;
+  const baoNhe = (chu, coNut) => {
+    toast.querySelector("span").textContent = chu; $("#toastXem").hidden = !coNut;
+    toast.classList.add("on"); clearTimeout(henToast); henToast = setTimeout(() => toast.classList.remove("on"), 2600);
+  };
+  const veLuu = () => {
+    const ds = luu.map(k => theoKhoa[k]);
+    const dong = p => `<div class="ls-i">${p.anh ? `<img src="${esc(p.anh)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="ph">${icon((tenDM[p.nhom] || {}).icon, 28)}</div>`}
+      <div><span class="t">${esc(p.ten)}</span><span class="gia">${esc(p.gia)}</span></div>
+      <div class="ls-a">${p.link ? `<a class="btn btn-main" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">Mua ngay</a>` : ""}<button class="bo" data-luu="${p.i}" aria-label="Bỏ món này">×</button></div></div>`;
+    luuDlg.innerHTML = `<div class="ls"><div class="ls-h"><h3>Món đã lưu <small>(${ds.length})</small></h3><button class="xbt" data-dong aria-label="Đóng">×</button></div>
+      ${ds.length ? `<div class="ls-ds">${ds.map(dong).join("")}</div>` : `<div class="empty">Chưa có món nào. Bấm hình trái tim trên món bạn thích để lưu lại, lúc nào mua cũng tiện.</div>`}
+      <div class="ls-f"><span>Danh sách lưu ngay trên máy này, không cần đăng nhập. Bấm “Mua ngay” để mua từng món trên Shopee.</span>${ds.length ? `<button data-xoahet>Xoá hết</button>` : ""}</div></div>`;
+  };
+  const moLuu = () => { veLuu(); if (!luuDlg.open) luuDlg.showModal(); toast.classList.remove("on"); };
+  const doiLuu = p => {
+    const k = khoa(p), co = luu.includes(k);
+    luu = co ? luu.filter(x => x !== k) : [k, ...luu];
+    ghiLuu(); capNhatSo();
+    document.querySelectorAll(`.tim[data-luu="${p.i}"]`).forEach(b => { b.classList.toggle("on", !co); b.setAttribute("aria-pressed", !co); });
+    if (luuDlg.open) veLuu(); else baoNhe(co ? "Đã bỏ khỏi danh sách" : "Đã lưu món", !co);
+  };
+  $("#luuBt").onclick = moLuu;
+  $("#toastXem").onclick = moLuu;
+  luuDlg.addEventListener("click", e => { if (e.target === luuDlg) luuDlg.close(); });
+  capNhatSo();
+
   // Thẻ sản phẩm
   const card = p => {
     const d = tenDM[p.nhom];
     const anh = p.anh ? `<img src="${esc(p.anh)}" alt="${esc(p.ten)}" loading="lazy" referrerpolicy="no-referrer">` : `<div class="ph">${icon(d ? d.icon : "cross", 54)}</div>`;
     const link = p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored"` : `href="#" aria-disabled="true"`;
-    return `<article class="card"><div class="thumb">${anh}${p.win ? '<span class="tag hot">WIN 2027</span>' : (p.hot ? '<span class="tag hot hot2">HOT</span>' : "")}<span class="tag shp">Shopee</span></div>
+    return `<article class="card"><div class="thumb">${anh}${p.win ? '<span class="tag hot">WIN 2027</span>' : (p.hot ? '<span class="tag hot hot2">HOT</span>' : "")}<span class="tag shp">Shopee</span>${timBt(p)}</div>
       <div class="body"><h3>${esc(p.ten)}</h3>${p.moTa ? `<p class="ds">${esc(p.moTa)}</p>` : ""}
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
         <div class="prow"><span>Giá tham khảo</span><b class="pill">${esc(p.gia)}${p.giam ? ` <small class="giam">-${p.giam}%</small>` : ""}</b></div>
@@ -436,6 +519,9 @@
   };
   const chonNhom = ma => { st.nhom = ma; st.n = TRANG; veTatCa(); $("#tat-ca").scrollIntoView(); };
   document.addEventListener("click", e => {
+    const l = e.target.closest("[data-luu]"); if (l) { e.preventDefault(); doiLuu(SP[+l.dataset.luu]); return; }
+    if (e.target.closest("[data-dong]")) { luuDlg.close(); return; }
+    if (e.target.closest("[data-xoahet]")) { if (confirm("Xoá hết các món đã lưu?")) { luu = []; ghiLuu(); capNhatSo(); document.querySelectorAll(".tim.on").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", false); }); veLuu(); } return; }
     const n = e.target.closest("[data-nhom]"); if (n) { chonNhom(n.dataset.nhom); return; }
     const v = e.target.closest("[data-view]"); if (v) { moXem(SP[+v.dataset.view]); return; }
     const a = e.target.closest('a[aria-disabled="true"]'); if (a) { e.preventDefault(); alertNhe(a); }
@@ -452,7 +538,7 @@
   const moXem = p => {
     const d = tenDM[p.nhom];
     dlg.innerHTML = `<div class="pv"><button class="x" aria-label="Đóng">×</button>
-      <div class="thumb">${p.anh ? `<img src="${esc(p.anh)}" alt="${esc(p.ten)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">` : `<div class="ph">${icon(d ? d.icon : "cross", 80)}</div>`}</div>
+      <div class="thumb">${p.anh ? `<img src="${esc(p.anh)}" alt="${esc(p.ten)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">` : `<div class="ph">${icon(d ? d.icon : "cross", 80)}</div>`}${timBt(p)}</div>
       <div class="in"><span class="eyebrow">${esc(d ? d.ten : "")}</span><h3>${esc(p.ten)}</h3>
         ${p.moTa ? `<p style="margin:0;color:var(--chu2)">${esc(p.moTa)}</p>` : ""}
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
